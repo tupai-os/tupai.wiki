@@ -58,3 +58,7 @@ When an event occurs, a unique, deterministic identifier should be generated (po
 When a thread wishes to wait upon an event, the kernel generates the corresponding event identifier (as explained above) and increments the corresponding entry in the event hash table, indicating another thread waiting upon an event with that hash.
 
 This event has provides a considerable speed up when reasoning about events in a tickless kernel architecture.
+
+## Shared libraries
+
+Once all regions of shared memory are abstracted away by the everything-is-a-file interface, a shared library simply becomes another file that gets inserted into the address space of a thread.
