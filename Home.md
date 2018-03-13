@@ -47,4 +47,14 @@ Pseudo file handles should exist that permit stream-driven and packet-driven syn
 
 ## Scheduling
 
-Due to the safe nature of the aforementioned file I/O architecture, the scheduler must be able to reason about access
+Due to the safe nature of the aforementioned file I/O architecture, the scheduler must be able to reason about access.
+
+To keep things generic, using the everything-is-a-handle architecture allows for vastly simplified event handling.
+
+Tickless mode should permit multiple thread queues: BUSY, WAIT, INIT and DEAD. 'Busy' threads are executing at full capacity, 'Wait' threads are waiting upon an event to execute, 'Init' threads are queued for creation, 'Dead' threads are queued to have their resources returned to their respective pools.
+
+When an event occurs, a unique, deterministic identifier should be generated (possibly a combination of the handler and the event type) and hashed. The corresponding entry should be looked up in a hashtable for processes waiting upon that event. If an entry exists, the scheduler should search for the corresponding entry(s) in the waiting thread queue. When an event is handled (i.e: a thread is re-awoken) the corresponding hash entry should be decremented. If no entry exists, there are no event handlers bound to this event.
+
+When a thread wishes to wait upon an event, the kernel generates the corresponding event identifier (as explained above) and increments the corresponding entry in the event hash table, indicating another thread waiting upon an event with that hash.
+
+This event has provides a considerable speed up when reasoning about events in a tickless kernel architecture.
