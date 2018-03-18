@@ -16,6 +16,13 @@ This wiki contains tutorials, examples, design specifications and idea drafts fo
 
 # Ideas
 
+## HAL
+
+- Minimal Hardware Abstraction Layer allows for easy porting to different architectures
+- Provides core features such as interrupts, paging, low-level instruction support, etc.
+- Makes assumptions about minimal hardware features (MUST be interrupt-driven, MUST having paging support, MUST have Von Neumann architecture, etc.)
+- Coherent API, part of Tupai's modularisation effort
+
 ## File I/O Architecture
 
 - Unified API to handle all I/O operations
